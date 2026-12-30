@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ai-collections-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "COLLECTIONS", "class_name": "CollectionsStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CollectionsStore"] }],
+  "triggers": {
+    "crons": ["0 14 * * *"]
+  },
+  "vars": {
+    "APP_NAME": "Cedar & Oak Collections",
+    "DEMO_MODE": "true",
+    "STORAGE": "durable-object",
+    "LLM_MODEL": "@cf/meta/llama-3.1-8b-instruct-fast"
+  }
+}
