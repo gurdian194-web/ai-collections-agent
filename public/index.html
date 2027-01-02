@@ -2,58 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cedar & Oak Collections</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cedar &amp; Oak Collections</title>
+  <meta name="description" content="Collections desk: every unpaid invoice on its way home, with reminders written by the agent." />
+  <meta name="theme-color" content="#07100d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@380;450;560;650&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Sora:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="icon" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body class="min-h-screen overflow-x-hidden">
-  <div class="mx-auto flex min-h-screen w-full max-w-[1440px]">
-    <aside class="hidden w-64 shrink-0 border-r border-[#e4d8c6] bg-[#24382e] px-5 py-6 text-[#f6f1e8] md:flex md:flex-col">
-      <p class="text-xs uppercase tracking-[0.22em] text-[#e7c7b2]">NORTA demo</p>
-      <h1 class="font-display mt-2 text-3xl leading-none">Cedar & Oak</h1>
-      <p class="mt-3 text-sm text-[#d9cfc0]">Collections desk for a Denver remodeling crew.</p>
-      <nav class="mt-8 space-y-1 text-sm">
-        <button data-view="dashboard" class="nav-btn w-full rounded-xl px-3 py-2 text-left">Dashboard</button>
-        <button data-view="invoices" class="nav-btn w-full rounded-xl px-3 py-2 text-left">Invoices</button>
-        <button data-view="calls" class="nav-btn w-full rounded-xl px-3 py-2 text-left">Owner calls</button>
-        <button data-view="outbox" class="nav-btn w-full rounded-xl px-3 py-2 text-left">Outbox</button>
-        <button data-view="new" class="nav-btn w-full rounded-xl px-3 py-2 text-left">New invoice</button>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Collections desk">
+      <div class="brand">
+        <svg class="logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="33" height="33" rx="10" fill="#0f1f19" stroke="rgba(170,255,215,.14)"/>
+          <path class="arc" d="M7 25c3-9 10-14 19-15" stroke-width="3"/>
+          <circle class="coin" cx="26" cy="10" r="3.6"/>
+        </svg>
+        <div><p class="name" id="company-name">Cedar &amp; Oak</p><p class="sub">Collections · Denver</p></div>
+      </div>
+      <nav aria-label="Sections" style="display:grid;gap:4px">
+        <button data-view="dashboard" class="nav-btn"><span data-icon="home"></span>Dashboard</button>
+        <button data-view="invoices" class="nav-btn"><span data-icon="invoice"></span>Invoices<span class="count" data-count="overdue"></span></button>
+        <button data-view="calls" class="nav-btn"><span data-icon="phone"></span>Owner calls<span class="count" data-count="calls"></span></button>
+        <button data-view="outbox" class="nav-btn"><span data-icon="mail"></span>Outbox</button>
+        <button data-view="new" class="nav-btn"><span data-icon="plus"></span>New invoice</button>
       </nav>
-      <div class="mt-auto space-y-2 pt-8 text-sm">
-        <button id="run-reminders" class="w-full rounded-xl bg-[#c45c26] px-3 py-2 text-white">Run today's reminders</button>
-        <button id="reset-demo" class="w-full rounded-xl border border-[#6d8578] px-3 py-2">Reset sample data</button>
+      <div class="rail-foot">
+        <div class="agent-card">
+          <p class="who"><span class="live" aria-hidden="true"></span>Agent on duty</p>
+          <p>Writes reminders, reads replies, flags calls for you.</p>
+        </div>
+        <button id="run-reminders" class="btn btn-mint btn-block" type="button"><span data-icon="bolt"></span>Run today's reminders</button>
+        <button id="reset-demo" class="btn btn-quiet btn-block btn-sm" type="button"><span data-icon="reset"></span>Reset sample data</button>
       </div>
     </aside>
 
-    <main class="min-w-0 flex-1 px-4 py-5 md:px-8">
-      <header class="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p class="text-xs uppercase tracking-[0.18em] text-[#8a6a52]">Accounts receivable</p>
-          <h2 id="view-title" class="font-display text-4xl">Dashboard</h2>
+    <div>
+      <header class="mobile-top">
+        <div class="brand" style="padding:0">
+          <svg class="logo" width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="33" height="33" rx="10" fill="#0f1f19" stroke="rgba(170,255,215,.14)"/>
+            <path class="arc" d="M7 25c3-9 10-14 19-15" stroke-width="3"/>
+            <circle class="coin" cx="26" cy="10" r="3.6"/>
+          </svg>
+          <div><p class="name">Cedar &amp; Oak</p><p class="sub">Collections</p></div>
         </div>
-        <p id="status" class="text-sm text-[#6d6256]">Loading sample invoices…</p>
+        <button id="run-reminders-mobile" class="btn btn-mint btn-sm" type="button"><span data-icon="bolt"></span>Run reminders</button>
       </header>
 
-      <div class="mb-4 flex flex-wrap gap-2 md:hidden">
-        <button data-view="dashboard" class="nav-btn rounded-full border border-[#e4d8c6] px-3 py-1 text-sm">Dashboard</button>
-        <button data-view="invoices" class="nav-btn rounded-full border border-[#e4d8c6] px-3 py-1 text-sm">Invoices</button>
-        <button data-view="calls" class="nav-btn rounded-full border border-[#e4d8c6] px-3 py-1 text-sm">Calls</button>
-        <button data-view="outbox" class="nav-btn rounded-full border border-[#e4d8c6] px-3 py-1 text-sm">Outbox</button>
-        <button data-view="new" class="nav-btn rounded-full border border-[#e4d8c6] px-3 py-1 text-sm">New</button>
-        <button id="run-reminders-mobile" class="rounded-full bg-[#c45c26] px-3 py-1 text-sm text-white">Run reminders</button>
-      </div>
-
-      <section id="metrics" class="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4"></section>
-      <section id="aging" class="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4"></section>
-      <section id="view"></section>
-    </main>
+      <main class="main" id="view-wrap">
+        <div class="topline">
+          <p class="label">Accounts receivable · <span id="view-title">Dashboard</span></p>
+          <p id="status" class="status" role="status" aria-live="polite"><span class="live" aria-hidden="true"></span><span id="status-text">Loading sample invoices…</span></p>
+        </div>
+        <section id="metrics" hidden></section>
+        <section id="aging" hidden></section>
+        <section id="view" tabindex="-1">
+          <div class="sk" style="width:140px;height:14px"></div>
+          <div class="sk" style="width:min(420px,80%);height:44px;margin-top:12px"></div>
+          <div class="sk" style="width:100%;height:340px;margin-top:24px"></div>
+          <div class="sk" style="width:100%;height:110px;margin-top:16px"></div>
+        </section>
+      </main>
+    </div>
   </div>
 
-  <div id="drawer" class="fixed inset-y-0 right-0 z-20 hidden w-full max-w-xl overflow-y-auto border-l border-[#e4d8c6] bg-[#fffdf9] p-6 shadow-2xl"></div>
+  <nav class="tabbar" aria-label="Sections">
+    <button data-view="dashboard"><span data-icon="home"></span>Home</button>
+    <button data-view="invoices"><span data-icon="invoice"></span>Invoices</button>
+    <button data-view="calls"><span data-icon="phone"></span>Calls</button>
+    <button data-view="outbox"><span data-icon="mail"></span>Outbox</button>
+    <button data-view="new"><span data-icon="plus"></span>New</button>
+  </nav>
+
+  <div class="scrim" id="scrim"></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title"></aside>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
   <script src="/app.js"></script>
 </body>
 </html>
